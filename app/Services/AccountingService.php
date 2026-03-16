@@ -499,7 +499,7 @@ class AccountingService
     /**
      * Get a system account by its configured key.
      */
-    protected function getSystemAccount(string $key): ?Account
+    public function getSystemAccount(string $key): ?Account
     {
         $accountId = \App\Models\Setting::getValue($key . '_account_id', 'accounts');
         if ($accountId) {

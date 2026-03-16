@@ -14,6 +14,11 @@ use App\Models\RateType;
 use App\Models\Place;
 use App\Models\State;
 use App\Models\FinancialYear;
+use App\Models\Currency;
+use App\Models\ExpenseCategory;
+use App\Models\PayrollComponent;
+use App\Models\NumberSeries;
+use App\Models\Setting;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -110,6 +115,8 @@ class DatabaseSeeder extends Seeder
             ['name' => 'SGST Input', 'group' => 'Duties & Taxes'],
             ['name' => 'CGST Input', 'group' => 'Duties & Taxes'],
             ['name' => 'IGST Input', 'group' => 'Duties & Taxes'],
+            ['name' => 'VAT Output', 'group' => 'Duties & Taxes'],
+            ['name' => 'VAT Input', 'group' => 'Duties & Taxes'],
             ['name' => 'TCS Payable', 'group' => 'Duties & Taxes'],
             ['name' => 'Round Off', 'group' => 'Indirect Expenses'],
             ['name' => 'Discount Allowed', 'group' => 'Indirect Expenses'],
@@ -119,6 +126,10 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Rent', 'group' => 'Indirect Expenses'],
             ['name' => 'Electricity', 'group' => 'Indirect Expenses'],
             ['name' => 'Telephone', 'group' => 'Indirect Expenses'],
+            ['name' => 'Office Supplies', 'group' => 'Indirect Expenses'],
+            ['name' => 'Travel & Transportation', 'group' => 'Indirect Expenses'],
+            ['name' => 'Insurance', 'group' => 'Indirect Expenses'],
+            ['name' => 'Professional Fees', 'group' => 'Indirect Expenses'],
             ['name' => 'Opening Stock', 'group' => 'Stock-in-Hand'],
             ['name' => 'Closing Stock', 'group' => 'Stock-in-Hand'],
         ];
@@ -130,17 +141,22 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        // Tax Groups (GST)
+        // Tax Groups - GST (India)
         $taxGroups = [
-            ['name' => 'GST 5%', 'sgst_rate' => 2.5, 'cgst_rate' => 2.5, 'igst_rate' => 5],
-            ['name' => 'GST 12%', 'sgst_rate' => 6, 'cgst_rate' => 6, 'igst_rate' => 12],
-            ['name' => 'GST 18%', 'sgst_rate' => 9, 'cgst_rate' => 9, 'igst_rate' => 18],
-            ['name' => 'GST 28%', 'sgst_rate' => 14, 'cgst_rate' => 14, 'igst_rate' => 28],
-            ['name' => 'GST Exempt', 'sgst_rate' => 0, 'cgst_rate' => 0, 'igst_rate' => 0],
+            ['name' => 'GST 5%', 'sgst_rate' => 2.5, 'cgst_rate' => 2.5, 'igst_rate' => 5, 'type' => 'GST'],
+            ['name' => 'GST 12%', 'sgst_rate' => 6, 'cgst_rate' => 6, 'igst_rate' => 12, 'type' => 'GST'],
+            ['name' => 'GST 18%', 'sgst_rate' => 9, 'cgst_rate' => 9, 'igst_rate' => 18, 'type' => 'GST'],
+            ['name' => 'GST 28%', 'sgst_rate' => 14, 'cgst_rate' => 14, 'igst_rate' => 28, 'type' => 'GST'],
+            ['name' => 'GST Exempt', 'sgst_rate' => 0, 'cgst_rate' => 0, 'igst_rate' => 0, 'type' => 'GST'],
+            // VAT (Saudi Arabia, UAE, etc.)
+            ['name' => 'VAT 5%', 'sgst_rate' => 0, 'cgst_rate' => 0, 'igst_rate' => 5, 'type' => 'VAT'],
+            ['name' => 'VAT 15%', 'sgst_rate' => 0, 'cgst_rate' => 0, 'igst_rate' => 15, 'type' => 'VAT'],
+            ['name' => 'VAT Exempt', 'sgst_rate' => 0, 'cgst_rate' => 0, 'igst_rate' => 0, 'type' => 'VAT'],
+            ['name' => 'Zero Rated', 'sgst_rate' => 0, 'cgst_rate' => 0, 'igst_rate' => 0, 'type' => 'VAT'],
         ];
 
         foreach ($taxGroups as $tg) {
-            TaxGroup::create(array_merge($tg, ['type' => 'GST', 'active' => true]));
+            TaxGroup::create(array_merge($tg, ['active' => true]));
         }
 
         // Units
@@ -168,6 +184,8 @@ class DatabaseSeeder extends Seeder
         BillType::create(['name' => 'Interstate Sale', 'prefix' => 'IC', 'type' => 'IC']);
         BillType::create(['name' => 'Local Purchase', 'prefix' => 'LP', 'type' => 'LC']);
         BillType::create(['name' => 'Interstate Purchase', 'prefix' => 'IP', 'type' => 'IC']);
+        BillType::create(['name' => 'Export Sale', 'prefix' => 'EX', 'type' => 'EX']);
+        BillType::create(['name' => 'Import Purchase', 'prefix' => 'IM', 'type' => 'IM']);
 
         // Rate Types
         RateType::create(['name' => 'Retail']);
@@ -176,9 +194,29 @@ class DatabaseSeeder extends Seeder
         RateType::create(['name' => 'Special']);
         RateType::create(['name' => 'Quotation']);
 
-        // Default Place
+        // Default Places/Warehouses
         Place::create(['name' => 'Main Store', 'active' => true]);
         Place::create(['name' => 'Godown 1', 'active' => true]);
+
+        // Currencies - Multi-currency support
+        $currencies = [
+            ['code' => 'USD', 'name' => 'US Dollar', 'symbol' => '$', 'exchange_rate' => 1, 'is_base' => true],
+            ['code' => 'SAR', 'name' => 'Saudi Riyal', 'symbol' => 'ر.س', 'exchange_rate' => 3.75, 'is_base' => false],
+            ['code' => 'AED', 'name' => 'UAE Dirham', 'symbol' => 'د.إ', 'exchange_rate' => 3.67, 'is_base' => false],
+            ['code' => 'INR', 'name' => 'Indian Rupee', 'symbol' => '₹', 'exchange_rate' => 83.50, 'is_base' => false],
+            ['code' => 'EUR', 'name' => 'Euro', 'symbol' => '€', 'exchange_rate' => 0.92, 'is_base' => false],
+            ['code' => 'GBP', 'name' => 'British Pound', 'symbol' => '£', 'exchange_rate' => 0.79, 'is_base' => false],
+            ['code' => 'QAR', 'name' => 'Qatari Riyal', 'symbol' => 'ر.ق', 'exchange_rate' => 3.64, 'is_base' => false],
+            ['code' => 'KWD', 'name' => 'Kuwaiti Dinar', 'symbol' => 'د.ك', 'exchange_rate' => 0.31, 'is_base' => false],
+            ['code' => 'BHD', 'name' => 'Bahraini Dinar', 'symbol' => 'د.ب', 'exchange_rate' => 0.38, 'is_base' => false],
+            ['code' => 'OMR', 'name' => 'Omani Rial', 'symbol' => 'ر.ع', 'exchange_rate' => 0.39, 'is_base' => false],
+            ['code' => 'EGP', 'name' => 'Egyptian Pound', 'symbol' => 'ج.م', 'exchange_rate' => 30.90, 'is_base' => false],
+            ['code' => 'PKR', 'name' => 'Pakistani Rupee', 'symbol' => 'Rs', 'exchange_rate' => 278.50, 'is_base' => false],
+        ];
+
+        foreach ($currencies as $c) {
+            Currency::create(array_merge($c, ['active' => true]));
+        }
 
         // Indian States
         $states = [
@@ -199,6 +237,86 @@ class DatabaseSeeder extends Seeder
             foreach ($s as $code => $name) {
                 State::create(['name' => $name, 'code' => $code]);
             }
+        }
+
+        // Default Expense Categories
+        $expenseCategories = [
+            'Office Supplies', 'Travel & Transportation', 'Utilities', 'Rent',
+            'Salary & Wages', 'Insurance', 'Repairs & Maintenance', 'Marketing',
+            'Professional Fees', 'Telecommunications', 'Miscellaneous',
+        ];
+
+        foreach ($expenseCategories as $ec) {
+            ExpenseCategory::create(['name' => $ec, 'active' => true]);
+        }
+
+        // Default Payroll Components
+        $payrollComponents = [
+            ['name' => 'Basic Salary', 'type' => 'earning', 'is_fixed' => true],
+            ['name' => 'House Rent Allowance', 'type' => 'earning', 'is_fixed' => true],
+            ['name' => 'Transport Allowance', 'type' => 'earning', 'is_fixed' => true],
+            ['name' => 'Medical Allowance', 'type' => 'earning', 'is_fixed' => true],
+            ['name' => 'Special Allowance', 'type' => 'earning', 'is_fixed' => true],
+            ['name' => 'Overtime', 'type' => 'earning', 'is_fixed' => false],
+            ['name' => 'Bonus', 'type' => 'earning', 'is_fixed' => false],
+            ['name' => 'Provident Fund', 'type' => 'deduction', 'is_fixed' => true, 'percentage' => 12],
+            ['name' => 'Income Tax', 'type' => 'deduction', 'is_fixed' => false],
+            ['name' => 'Professional Tax', 'type' => 'deduction', 'is_fixed' => true],
+            ['name' => 'Insurance', 'type' => 'deduction', 'is_fixed' => true],
+            ['name' => 'Loan Recovery', 'type' => 'deduction', 'is_fixed' => false],
+            ['name' => 'GOSI', 'type' => 'deduction', 'is_fixed' => true, 'percentage' => 9.75],
+        ];
+
+        foreach ($payrollComponents as $pc) {
+            PayrollComponent::create(array_merge([
+                'default_amount' => 0,
+                'percentage' => 0,
+                'active' => true,
+            ], $pc));
+        }
+
+        // Number Series for auto-numbering
+        $numberSeries = [
+            ['module' => 'sales', 'prefix' => 'INV', 'next_number' => 1, 'padding' => 6],
+            ['module' => 'purchases', 'prefix' => 'PUR', 'next_number' => 1, 'padding' => 6],
+            ['module' => 'sales_returns', 'prefix' => 'SRN', 'next_number' => 1, 'padding' => 6],
+            ['module' => 'purchase_returns', 'prefix' => 'PRN', 'next_number' => 1, 'padding' => 6],
+            ['module' => 'quotations', 'prefix' => 'QTN', 'next_number' => 1, 'padding' => 6],
+            ['module' => 'sales_orders', 'prefix' => 'SO', 'next_number' => 1, 'padding' => 6],
+            ['module' => 'purchase_orders', 'prefix' => 'PO', 'next_number' => 1, 'padding' => 6],
+            ['module' => 'collections', 'prefix' => 'RCT', 'next_number' => 1, 'padding' => 6],
+            ['module' => 'payments', 'prefix' => 'PAY', 'next_number' => 1, 'padding' => 6],
+            ['module' => 'expenses', 'prefix' => 'EXP', 'next_number' => 1, 'padding' => 6],
+            ['module' => 'delivery_challans', 'prefix' => 'DC', 'next_number' => 1, 'padding' => 6],
+            ['module' => 'transfers', 'prefix' => 'TRF', 'next_number' => 1, 'padding' => 6],
+            ['module' => 'journal', 'prefix' => 'JV', 'next_number' => 1, 'padding' => 6],
+            ['module' => 'payroll', 'prefix' => 'PAY', 'next_number' => 1, 'padding' => 6],
+        ];
+
+        foreach ($numberSeries as $ns) {
+            NumberSeries::create(array_merge([
+                'suffix' => null,
+                'separator' => '-',
+                'include_year' => false,
+            ], $ns));
+        }
+
+        // Default Settings
+        $settings = [
+            ['key' => 'app_name', 'value' => 'ERP System', 'group' => 'general'],
+            ['key' => 'date_format', 'value' => 'd/m/Y', 'group' => 'general'],
+            ['key' => 'default_currency', 'value' => 'USD', 'group' => 'general'],
+            ['key' => 'decimal_places', 'value' => '2', 'group' => 'general'],
+            ['key' => 'language', 'value' => 'en', 'group' => 'locale'],
+            ['key' => 'timezone', 'value' => 'UTC', 'group' => 'locale'],
+            ['key' => 'tax_system', 'value' => 'GST', 'group' => 'tax'],
+            ['key' => 'track_stock', 'value' => '1', 'group' => 'inventory'],
+            ['key' => 'allow_negative_stock', 'value' => '0', 'group' => 'inventory'],
+            ['key' => 'valuation_method', 'value' => 'average', 'group' => 'inventory'],
+        ];
+
+        foreach ($settings as $s) {
+            Setting::setValue($s['key'], $s['value'], $s['group']);
         }
     }
 }

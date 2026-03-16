@@ -75,4 +75,11 @@ class CollectionController extends Controller
         $collection->load('client', 'account');
         return view('collections.show', compact('collection'));
     }
+
+    public function print(Collection $collection)
+    {
+        $collection->load('client', 'account');
+        $company = \App\Models\Company::first();
+        return view('print.receipt', compact('collection', 'company'));
+    }
 }

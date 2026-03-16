@@ -199,6 +199,13 @@ class SaleController extends Controller
         return view('sales.edit', compact('sale', 'clients', 'items', 'billTypes', 'places', 'salesmen'));
     }
 
+    public function print(Sale $sale)
+    {
+        $sale->load('items.item', 'items.color', 'items.size', 'client', 'billType', 'salesman', 'place');
+        $company = \App\Models\Company::first();
+        return view('print.invoice', compact('sale', 'company'));
+    }
+
     protected function getNextInvoiceNo(): string
     {
         $lastSale = Sale::orderByDesc('id')->first();
