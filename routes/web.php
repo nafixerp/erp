@@ -35,6 +35,27 @@ use App\Http\Controllers\StaffController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ActivityLogController;
+use App\Http\Controllers\RateController;
+use App\Http\Controllers\ItemGroupController;
+use App\Http\Controllers\ItemSubGroupController;
+use App\Http\Controllers\PurityTypeController;
+use App\Http\Controllers\StockTypeController;
+use App\Http\Controllers\BillPrefixController;
+use App\Http\Controllers\MCTableController;
+use App\Http\Controllers\WastageTableController;
+use App\Http\Controllers\PartyMCTableController;
+use App\Http\Controllers\BarcodeController;
+use App\Http\Controllers\RepairController;
+use App\Http\Controllers\RefineryController;
+use App\Http\Controllers\ItemAdjustmentController;
+use App\Http\Controllers\StockVerificationController;
+use App\Http\Controllers\OtherItemController;
+use App\Http\Controllers\PdcController;
+use App\Http\Controllers\BillwiseReceiptController;
+use App\Http\Controllers\BillwisePaymentController;
+use App\Http\Controllers\AccountTransferController;
+use App\Http\Controllers\ExpenseVoucherController;
+use App\Http\Controllers\CampaignController;
 
 // Auth Routes
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
@@ -155,20 +176,106 @@ Route::middleware('auth')->group(function () {
     // Activity Log
     Route::get('/activity-logs', [ActivityLogController::class, 'index'])->name('activity-logs.index');
 
-    // Reports
+    // ===== NEW MODULES =====
+
+    // Rate Management
+    Route::get('/rates', [RateController::class, 'index'])->name('rates.index');
+    Route::post('/rates', [RateController::class, 'update'])->name('rates.update');
+    Route::get('/rates/history', [RateController::class, 'history'])->name('rates.history');
+
+    // Master Data - Item Classification
+    Route::resource('item-groups', ItemGroupController::class);
+    Route::resource('item-sub-groups', ItemSubGroupController::class);
+    Route::resource('purity-types', PurityTypeController::class);
+    Route::resource('stock-types', StockTypeController::class);
+    Route::resource('bill-prefixes', BillPrefixController::class);
+
+    // MC / Wastage Tables
+    Route::resource('mc-table', MCTableController::class);
+    Route::resource('wastage-table', WastageTableController::class);
+    Route::resource('party-mc-table', PartyMCTableController::class);
+
+    // Barcode System
+    Route::resource('barcodes', BarcodeController::class)->only(['index', 'create', 'store', 'show']);
+    Route::get('/barcodes/multi-create', [BarcodeController::class, 'multiCreate'])->name('barcodes.multi-create');
+    Route::post('/barcodes/multi-store', [BarcodeController::class, 'multiStore'])->name('barcodes.multi-store');
+
+    // Repair Module
+    Route::resource('repairs', RepairController::class);
+
+    // Refinery Module
+    Route::resource('refinery', RefineryController::class)->only(['index', 'create', 'store', 'show']);
+
+    // Item Adjustments
+    Route::resource('item-adjustments', ItemAdjustmentController::class)->only(['index', 'create', 'store', 'show']);
+
+    // Stock Verification
+    Route::resource('stock-verifications', StockVerificationController::class)->only(['index', 'create', 'store', 'show']);
+    Route::post('/stock-verifications/{stockVerification}/approve', [StockVerificationController::class, 'approve'])->name('stock-verifications.approve');
+
+    // Other Items
+    Route::resource('other-items', OtherItemController::class);
+
+    // PDC (Post-Dated Cheque)
+    Route::resource('pdc', PdcController::class)->only(['index', 'create', 'store', 'show']);
+    Route::post('/pdc/{pdc}/clear', [PdcController::class, 'clear'])->name('pdc.clear');
+    Route::post('/pdc/{pdc}/bounce', [PdcController::class, 'bounce'])->name('pdc.bounce');
+
+    // Billwise Receipts & Payments
+    Route::resource('billwise-receipts', BillwiseReceiptController::class)->only(['index', 'create', 'store', 'show']);
+    Route::resource('billwise-payments', BillwisePaymentController::class)->only(['index', 'create', 'store', 'show']);
+
+    // Account Transfers
+    Route::resource('account-transfers', AccountTransferController::class)->only(['index', 'create', 'store', 'show']);
+
+    // Expense Vouchers
+    Route::resource('expense-vouchers', ExpenseVoucherController::class)->only(['index', 'create', 'store', 'show']);
+
+    // Customer Campaigns (CRM)
+    Route::resource('campaigns', CampaignController::class)->only(['index', 'create', 'store', 'show']);
+
+    // Reports (existing + new)
     Route::prefix('reports')->name('reports.')->group(function () {
+        // Financial Reports
         Route::get('/trial-balance', [ReportController::class, 'trialBalance'])->name('trial_balance');
         Route::get('/profit-loss', [ReportController::class, 'profitAndLoss'])->name('profit_loss');
         Route::get('/balance-sheet', [ReportController::class, 'balanceSheet'])->name('balance_sheet');
+        Route::get('/cash-flow', [ReportController::class, 'cashFlowReport'])->name('cash_flow');
+        Route::get('/cash-book', [ReportController::class, 'cashBook'])->name('cash_book');
+        Route::get('/account-ledger', [ReportController::class, 'accountLedger'])->name('account_ledger');
+        Route::get('/daily-statement', [ReportController::class, 'dailyStatement'])->name('daily_statement');
+
+        // Sales Reports
         Route::get('/sales', [ReportController::class, 'salesReport'])->name('sales');
+        Route::get('/sales-book', [ReportController::class, 'salesBook'])->name('sales_book');
+        Route::get('/sales-register', [ReportController::class, 'salesRegister'])->name('sales_register');
+        Route::get('/sales-checklist', [ReportController::class, 'salesChecklist'])->name('sales_checklist');
+        Route::get('/monthly-sales', [ReportController::class, 'monthlySales'])->name('monthly_sales');
+        Route::get('/sales-return-register', [ReportController::class, 'salesReturnRegister'])->name('sales_return_register');
+
+        // Purchase Reports
         Route::get('/purchases', [ReportController::class, 'purchaseReport'])->name('purchases');
+        Route::get('/purchase-book', [ReportController::class, 'purchaseBook'])->name('purchase_book');
+        Route::get('/purchase-register', [ReportController::class, 'purchaseRegister'])->name('purchase_register');
+        Route::get('/purchase-return-register', [ReportController::class, 'purchaseReturnRegister'])->name('purchase_return_register');
+
+        // Stock Reports
+        Route::get('/stock-summary-cost', [ReportController::class, 'stockSummaryCost'])->name('stock_summary_cost');
+        Route::get('/stock-summary-rate', [ReportController::class, 'stockSummaryRate'])->name('stock_summary_rate');
+        Route::get('/stock-period-ledger', [ReportController::class, 'stockPeriodLedger'])->name('stock_period_ledger');
+
+        // Tax Reports
         Route::get('/gst', [ReportController::class, 'gstReport'])->name('gst');
+        Route::get('/vat', [ReportController::class, 'vatReport'])->name('vat');
+        Route::get('/tds', [ReportController::class, 'tdsReport'])->name('tds');
+
+        // Other Reports
         Route::get('/outstanding', [ReportController::class, 'outstandingReport'])->name('outstanding');
         Route::get('/aging', [ReportController::class, 'agingReport'])->name('aging');
         Route::get('/item-wise', [ReportController::class, 'itemWiseReport'])->name('item_wise');
         Route::get('/salesman-wise', [ReportController::class, 'salesmanWiseReport'])->name('salesman_wise');
-        Route::get('/vat', [ReportController::class, 'vatReport'])->name('vat');
-        Route::get('/cash-flow', [ReportController::class, 'cashFlowReport'])->name('cash_flow');
+        Route::get('/delivery-status', [ReportController::class, 'deliveryStatus'])->name('delivery_status');
+        Route::get('/profit-analysis', [ReportController::class, 'profitAnalysis'])->name('profit_analysis');
     });
 
     // Print / PDF
@@ -213,6 +320,58 @@ Route::middleware('auth')->group(function () {
         Route::get('/currency/convert', function (\Illuminate\Http\Request $request) {
             $service = app(\App\Services\CurrencyService::class);
             return ['result' => $service->convert($request->amount, $request->from, $request->to)];
+        });
+
+        // Rate lookup
+        Route::get('/rates/current', function () {
+            return app(\App\Services\GeneralSettingsService::class)->getAllRates();
+        });
+
+        // Barcode lookup
+        Route::get('/barcode/{barcode_no}', function (string $barcode_no) {
+            return \App\Models\Barcode::where('barcode_no', $barcode_no)->first() ?? response()->json(['error' => 'Not found'], 404);
+        });
+
+        // MC/Wastage lookup
+        Route::get('/mc-lookup', function (\Illuminate\Http\Request $request) {
+            $service = app(\App\Services\CalculationService::class);
+            return $service->findMCForItem($request->item_code, $request->weight, $request->purity_code);
+        });
+
+        Route::get('/wastage-lookup', function (\Illuminate\Http\Request $request) {
+            $service = app(\App\Services\CalculationService::class);
+            return $service->findWastageForItem($request->item_code, $request->weight, $request->purity_code);
+        });
+
+        // Client bills for billwise allocation
+        Route::get('/clients/{client}/pending-sales', function (\App\Models\Client $client) {
+            return \App\Models\Sale::where('client_id', $client->id)
+                ->where('balance_amount', '>', 0)->where('status', 'confirmed')
+                ->select('invoice_no', 'date', 'net_amount', 'received_amount', 'balance_amount')
+                ->orderBy('date')->get();
+        });
+
+        Route::get('/clients/{client}/pending-purchases', function (\App\Models\Client $client) {
+            return \App\Models\Purchase::where('client_id', $client->id)
+                ->where('balance_amount', '>', 0)->where('status', 'confirmed')
+                ->select('invoice_no', 'date', 'net_amount', 'paid_amount', 'balance_amount')
+                ->orderBy('date')->get();
+        });
+
+        // Sale/Purchase calculation
+        Route::post('/calculate/sale-item', function (\Illuminate\Http\Request $request) {
+            $service = app(\App\Services\CalculationService::class);
+            return $service->calculateSaleItem($request->all());
+        });
+
+        Route::post('/calculate/purchase-item', function (\Illuminate\Http\Request $request) {
+            $service = app(\App\Services\CalculationService::class);
+            return $service->calculatePurchaseItem($request->all());
+        });
+
+        Route::post('/calculate/bill-balance', function (\Illuminate\Http\Request $request) {
+            $service = app(\App\Services\CalculationService::class);
+            return $service->calculateBillBalance($request->all());
         });
     });
 });

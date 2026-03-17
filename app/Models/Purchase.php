@@ -14,6 +14,7 @@ class Purchase extends Model
         'taxable_amount', 'sgst_amount', 'cgst_amount', 'igst_amount', 'cess_amount',
         'round_off', 'total_amount', 'tcs_amount', 'net_amount', 'paid_amount',
         'balance_amount', 'payment_mode', 'narration', 'status', 'created_by',
+        'gold_rate', 'silver_rate', 'others_amount', 'tcs_perc', 'bill_prefix_id',
     ];
 
     protected $casts = ['date' => 'date', 'vendor_invoice_date' => 'date'];

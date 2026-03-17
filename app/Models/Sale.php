@@ -15,6 +15,8 @@ class Sale extends Model
         'round_off', 'total_amount', 'tcs_amount', 'net_amount', 'received_amount',
         'balance_amount', 'payment_mode', 'narration', 'status',
         'eway_bill', 'vehicle_no', 'transport', 'po_no', 'po_date', 'created_by',
+        'gold_rate', 'silver_rate', 'exchange_amount', 'exchange_weight',
+        'hmc_amount', 'others_amount', 'bill_prefix_id',
     ];
 
     protected $casts = ['date' => 'date', 'po_date' => 'date'];

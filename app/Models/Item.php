@@ -14,9 +14,18 @@ class Item extends Model
         'purchase_rate', 'min_stock', 'max_stock', 'reorder_level',
         'track_color', 'track_size', 'active', 'discount_pct',
         'opening_stock', 'opening_value',
+        // New fields from migration 10
+        'group_id', 'sub_group_id', 'purity_type_id', 'stock_type_id',
+        'regional_name', 'item_type', 'touch', 'wastage', 'making_charge',
+        'va_percent', 'weight', 'stone_weight', 'stone_amount',
+        'is_weight_based', 'barcode_required',
     ];
 
-    protected $casts = ['active' => 'boolean', 'track_color' => 'boolean', 'track_size' => 'boolean'];
+    protected $casts = [
+        'active' => 'boolean', 'track_color' => 'boolean', 'track_size' => 'boolean',
+        'is_weight_based' => 'boolean', 'barcode_required' => 'boolean',
+        'touch' => 'decimal:4', 'wastage' => 'decimal:4',
+    ];
 
     public function category(): BelongsTo
     {
@@ -46,6 +55,26 @@ class Item extends Model
     public function rates(): HasMany
     {
         return $this->hasMany(ItemRate::class);
+    }
+
+    public function itemGroup(): BelongsTo
+    {
+        return $this->belongsTo(ItemGroup::class, 'group_id');
+    }
+
+    public function itemSubGroup(): BelongsTo
+    {
+        return $this->belongsTo(ItemSubGroup::class, 'sub_group_id');
+    }
+
+    public function purityType(): BelongsTo
+    {
+        return $this->belongsTo(PurityType::class);
+    }
+
+    public function stockType(): BelongsTo
+    {
+        return $this->belongsTo(StockTypeModel::class, 'stock_type_id');
     }
 
     public function getTotalStockAttribute(): float

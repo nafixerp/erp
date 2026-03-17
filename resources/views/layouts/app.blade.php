@@ -148,6 +148,79 @@
         <a href="{{ route('transfers.index') }}" class="nav-link {{ request()->routeIs('transfers.*') ? 'active' : '' }}">
             <i class="bi bi-arrow-left-right"></i> {{ __('messages.stock_transfers') }}
         </a>
+        <a href="{{ route('item-groups.index') }}" class="nav-link {{ request()->routeIs('item-groups.*') ? 'active' : '' }}">
+            <i class="bi bi-collection"></i> Item Groups
+        </a>
+        <a href="{{ route('item-sub-groups.index') }}" class="nav-link {{ request()->routeIs('item-sub-groups.*') ? 'active' : '' }}">
+            <i class="bi bi-collection-fill"></i> Item Sub Groups
+        </a>
+        <a href="{{ route('purity-types.index') }}" class="nav-link {{ request()->routeIs('purity-types.*') ? 'active' : '' }}">
+            <i class="bi bi-gem"></i> Purity Types
+        </a>
+        <a href="{{ route('stock-types.index') }}" class="nav-link {{ request()->routeIs('stock-types.*') ? 'active' : '' }}">
+            <i class="bi bi-boxes"></i> Stock Types
+        </a>
+        <a href="{{ route('bill-prefixes.index') }}" class="nav-link {{ request()->routeIs('bill-prefixes.*') ? 'active' : '' }}">
+            <i class="bi bi-hash"></i> Bill Prefixes
+        </a>
+        <a href="{{ route('barcodes.index') }}" class="nav-link {{ request()->routeIs('barcodes.*') ? 'active' : '' }}">
+            <i class="bi bi-upc-scan"></i> Barcodes
+        </a>
+
+        <div class="nav-section">Pricing & Rates</div>
+        <a href="{{ route('rates.index') }}" class="nav-link {{ request()->routeIs('rates.*') ? 'active' : '' }}">
+            <i class="bi bi-graph-up-arrow"></i> Rate Management
+        </a>
+        <a href="{{ route('mc-table.index') }}" class="nav-link {{ request()->routeIs('mc-table.*') ? 'active' : '' }}">
+            <i class="bi bi-table"></i> MC Table
+        </a>
+        <a href="{{ route('wastage-table.index') }}" class="nav-link {{ request()->routeIs('wastage-table.*') ? 'active' : '' }}">
+            <i class="bi bi-calculator"></i> Wastage Table
+        </a>
+        <a href="{{ route('party-mc-table.index') }}" class="nav-link {{ request()->routeIs('party-mc-table.*') ? 'active' : '' }}">
+            <i class="bi bi-person-lines-fill"></i> Party MC Table
+        </a>
+
+        <div class="nav-section">Stock Management</div>
+        <a href="{{ route('item-adjustments.index') }}" class="nav-link {{ request()->routeIs('item-adjustments.*') ? 'active' : '' }}">
+            <i class="bi bi-sliders2"></i> Item Adjustments
+        </a>
+        <a href="{{ route('stock-verifications.index') }}" class="nav-link {{ request()->routeIs('stock-verifications.*') ? 'active' : '' }}">
+            <i class="bi bi-clipboard-check"></i> Stock Verification
+        </a>
+        <a href="{{ route('other-items.index') }}" class="nav-link {{ request()->routeIs('other-items.*') ? 'active' : '' }}">
+            <i class="bi bi-box2"></i> Other Items
+        </a>
+
+        <div class="nav-section">Services</div>
+        <a href="{{ route('repairs.index') }}" class="nav-link {{ request()->routeIs('repairs.*') ? 'active' : '' }}">
+            <i class="bi bi-tools"></i> Repairs
+        </a>
+        <a href="{{ route('refinery.index') }}" class="nav-link {{ request()->routeIs('refinery.*') ? 'active' : '' }}">
+            <i class="bi bi-fire"></i> Refinery
+        </a>
+
+        <div class="nav-section">Financial Extras</div>
+        <a href="{{ route('pdc.index') }}" class="nav-link {{ request()->routeIs('pdc.*') ? 'active' : '' }}">
+            <i class="bi bi-calendar2-check"></i> PDC Entries
+        </a>
+        <a href="{{ route('billwise-receipts.index') }}" class="nav-link {{ request()->routeIs('billwise-receipts.*') ? 'active' : '' }}">
+            <i class="bi bi-receipt-cutoff"></i> Billwise Receipts
+        </a>
+        <a href="{{ route('billwise-payments.index') }}" class="nav-link {{ request()->routeIs('billwise-payments.*') ? 'active' : '' }}">
+            <i class="bi bi-wallet"></i> Billwise Payments
+        </a>
+        <a href="{{ route('account-transfers.index') }}" class="nav-link {{ request()->routeIs('account-transfers.*') ? 'active' : '' }}">
+            <i class="bi bi-arrow-left-right"></i> Account Transfers
+        </a>
+        <a href="{{ route('expense-vouchers.index') }}" class="nav-link {{ request()->routeIs('expense-vouchers.*') ? 'active' : '' }}">
+            <i class="bi bi-file-earmark-minus"></i> Expense Vouchers
+        </a>
+
+        <div class="nav-section">CRM</div>
+        <a href="{{ route('campaigns.index') }}" class="nav-link {{ request()->routeIs('campaigns.*') ? 'active' : '' }}">
+            <i class="bi bi-megaphone"></i> Campaigns
+        </a>
 
         <div class="nav-section">{{ __('messages.reports') }}</div>
         <a href="{{ route('reports.trial_balance') }}" class="nav-link"><i class="bi bi-list-columns"></i> {{ __('messages.trial_balance') }}</a>
@@ -160,6 +233,23 @@
         <a href="{{ route('reports.aging') }}" class="nav-link"><i class="bi bi-clock-history"></i> Aging Analysis</a>
         <a href="{{ route('reports.item_wise') }}" class="nav-link"><i class="bi bi-grid-3x3-gap"></i> Item-wise Report</a>
         <a href="{{ route('reports.cash_flow') }}" class="nav-link"><i class="bi bi-water"></i> Cash Flow</a>
+        <a href="{{ route('reports.cash_book') }}" class="nav-link"><i class="bi bi-journal"></i> Cash Book</a>
+        <a href="{{ route('reports.account_ledger') }}" class="nav-link"><i class="bi bi-book"></i> Account Ledger</a>
+        <a href="{{ route('reports.daily_statement') }}" class="nav-link"><i class="bi bi-calendar-date"></i> Daily Statement</a>
+        <a href="{{ route('reports.sales_book') }}" class="nav-link"><i class="bi bi-journal-text"></i> Sales Book</a>
+        <a href="{{ route('reports.sales_register') }}" class="nav-link"><i class="bi bi-list-check"></i> Sales Register</a>
+        <a href="{{ route('reports.sales_checklist') }}" class="nav-link"><i class="bi bi-card-checklist"></i> Sales Checklist</a>
+        <a href="{{ route('reports.monthly_sales') }}" class="nav-link"><i class="bi bi-calendar-month"></i> Monthly Sales</a>
+        <a href="{{ route('reports.sales_return_register') }}" class="nav-link"><i class="bi bi-arrow-counterclockwise"></i> Sales Return Register</a>
+        <a href="{{ route('reports.purchase_book') }}" class="nav-link"><i class="bi bi-journal-bookmark-fill"></i> Purchase Book</a>
+        <a href="{{ route('reports.purchase_register') }}" class="nav-link"><i class="bi bi-list-ul"></i> Purchase Register</a>
+        <a href="{{ route('reports.purchase_return_register') }}" class="nav-link"><i class="bi bi-arrow-clockwise"></i> Purchase Return Register</a>
+        <a href="{{ route('reports.stock_summary_cost') }}" class="nav-link"><i class="bi bi-box-seam"></i> Stock Summary (Cost)</a>
+        <a href="{{ route('reports.stock_summary_rate') }}" class="nav-link"><i class="bi bi-box-seam-fill"></i> Stock Summary (Rate)</a>
+        <a href="{{ route('reports.stock_period_ledger') }}" class="nav-link"><i class="bi bi-calendar-range"></i> Stock Period Ledger</a>
+        <a href="{{ route('reports.tds') }}" class="nav-link"><i class="bi bi-percent"></i> TDS Report</a>
+        <a href="{{ route('reports.delivery_status') }}" class="nav-link"><i class="bi bi-truck"></i> Delivery Status</a>
+        <a href="{{ route('reports.profit_analysis') }}" class="nav-link"><i class="bi bi-graph-up"></i> Profit Analysis</a>
 
         <div class="nav-section">HR / {{ __('messages.payroll') }}</div>
         <a href="{{ route('staff.index') }}" class="nav-link {{ request()->routeIs('staff.*') ? 'active' : '' }}">
